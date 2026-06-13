@@ -12,7 +12,7 @@ public class ParkingManager {
 			ParkingSpot pSpot = new ParkingSpot(i+1);
 			parkingLot.add(pSpot);
 		}
-		System.out.println("Parking Lot opened with " + MAX_SPOTS + " parking spots.\n");
+		System.out.println("Parking Lot opened with " + MAX_SPOTS + " parking spots.");
 	}
 	
 	public boolean isFull() {
@@ -26,9 +26,9 @@ public class ParkingManager {
 	}
 	
 	public void parkVehicle(Vehicle v) {
-		System.out.println("### Checking availability for " + v.getVehicleType() + ": " + v.getVehicleNo());
+		System.out.println("Checking availability for " + v.getVehicleType() + ": " + v.getVehicleNo());
 		if (isFull()) {
-			System.out.println("Sorry, parking unavailable at the moment!\n");
+			System.out.println("Sorry, parking unavailable at the moment!");
 			return;
 		}
 		for (ParkingSpot pSpot : parkingLot) {
@@ -40,24 +40,26 @@ public class ParkingManager {
 	}
 	
 	public void removeVehicle(String vehicleNo) {
+		System.out.println("Removing vehicle: " + vehicleNo);
 		for (ParkingSpot pSpot : parkingLot) {
 			if (pSpot.getVehicle().getVehicleNo().equals(vehicleNo)) {
+				System.out.println(vehicleNo + " removed from parking spot ID " + pSpot.getParkingSpotId());
 				pSpot.removeVehicle();
-				System.out.println(vehicleNo + " removed from parking spot ID" + pSpot.getParkingSpotId() + "\n");
 				return;
 			}
 		}
-		System.out.println("Error! Vehicle " + vehicleNo + " not found, kindly check vehicle number!\n");
+		System.out.println("Error! Vehicle " + vehicleNo + " not found, kindly check vehicle number!");
 	}
 	
 	public void removeVehicle(int pSpotId) {
+		System.out.println("Removing vehicle from parking spot ID: " + pSpotId);
 		for (ParkingSpot pSpot : parkingLot) {
 			if (pSpot.getParkingSpotId() == pSpotId) {
-				System.out.println(pSpot.getVehicle().getVehicleNo() + " removed from " + pSpot.getParkingSpotId() + "\n");
+				System.out.println(pSpot.getVehicle().getVehicleNo() + " removed from parking spot ID " + pSpot.getParkingSpotId());
 				pSpot.removeVehicle();
 				return;
 			}
 		}
-		System.out.println("Error! Incorrect parking spot ID, kindly recheck!\n");
+		System.out.println("Error! Incorrect parking spot ID, kindly recheck!");
 	}
 }
