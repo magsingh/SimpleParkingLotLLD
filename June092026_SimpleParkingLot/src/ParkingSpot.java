@@ -8,8 +8,6 @@ public class ParkingSpot {
 	private int parkingSpotId;
 	private Vehicle vehicle;
 	
-	//TODO: add parking time 
-	//TODO: add parking cost calculations
 	private LocalDateTime entryDateTime;
 	
 	public ParkingSpot(int spotId) {
