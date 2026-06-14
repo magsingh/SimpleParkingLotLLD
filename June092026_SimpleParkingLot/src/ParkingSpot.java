@@ -7,11 +7,12 @@ public class ParkingSpot {
 	
 	private int parkingSpotId;
 	private Vehicle vehicle;
-	
 	private LocalDateTime entryDateTime;
+	private VehicleType forVehicleType;
 	
-	public ParkingSpot(int spotId) {
+	public ParkingSpot(int spotId, VehicleType fVehicleType) {
 		parkingSpotId = spotId;
+		forVehicleType = fVehicleType;
 	}
 	
 	public boolean isFree() {
@@ -19,7 +20,7 @@ public class ParkingSpot {
 	}
 	
 	public void parkVehicle(Vehicle vh) {
-		if(isFree()) {
+		if(isFree() && vh.getVehicleType() == forVehicleType) {
 			entryDateTime = LocalDateTime.now();
 			System.out.println(vh.getVehicleType() + ": " + vh.getVehicleNo() + " parked at parking spot ID: " + parkingSpotId + " Date = " + getEntryDate() + " Time = " + getEntryTime());
 			vehicle = vh;
@@ -51,5 +52,9 @@ public class ParkingSpot {
 	
 	public LocalTime getEntryTime() {
 		return entryDateTime.toLocalTime();
+	}
+	
+	public VehicleType getForVehicleType() {
+		return forVehicleType;
 	}
 }

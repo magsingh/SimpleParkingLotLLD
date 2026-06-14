@@ -59,6 +59,14 @@ public class Users {
 		parkingMgr.removeVehicle("");
 		
 		parkingMgr.getAvailableSpots();
+		
+		Vehicle bus2 = new Vehicle("B-HR26FP3547", VehicleType.BUS);
+		Vehicle bus3 = new Vehicle("B-HR26FP3548", VehicleType.BUS);
+		System.out.println("\n--------");
+		parkingMgr.parkVehicle(bus2);
+		parkingMgr.getAvailableSpots();
+		System.out.println("\n--------");
+		parkingMgr.parkVehicle(bus3);
 	}
 
 }
